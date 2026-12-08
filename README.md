@@ -1,5 +1,7 @@
 # Seif Bahgat, portfolio
 
+**The website is launching soon.**
+
 My personal site: four projects built in front of you in 3D, each with its case study, plus my CV. English and
 French. Shared by link only for now (see `LAUNCH-CHECKLIST.md`).
 
