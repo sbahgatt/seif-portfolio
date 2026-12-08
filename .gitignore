@@ -1,0 +1,33 @@
+node_modules/
+
+# Kept on this computer only: the phone number, and the CV PDFs that carry it (made with scripts/make-cv-pdf.mjs)
+contact.local.json
+public/seif-bahgat-cv.pdf
+public/seif-bahgat-cv-fr.pdf
+dist/
+dist-business/
+dist-directions/
+*.local
+.env
+.env.*
+.DS_Store
+Thumbs.db
+.vite/
+
+# Raw screen recordings before compression
+recordings/raw/
+
+# Local screenshot output
+docs/shots/
+
+# Local-only stills from client projects, used in direction previews (never committed)
+directions/media/
+
+# Client media (recordings of client projects): kept out of git until each client says yes
+public/media/
+
+# Generated pages during a build
+.gen/
+
+# Screen recordings of the whole site (they show client work on the 3D screens)
+docs/rec/

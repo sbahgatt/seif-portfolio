@@ -1,0 +1,3 @@
+# Hidden for now: this site is shared by link only. See LAUNCH-CHECKLIST.md before launching.
+User-agent: *
+Disallow: /

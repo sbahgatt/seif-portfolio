@@ -1,0 +1,160 @@
+/* Case study: a hero built in 3D, then an editorial column. */
+
+.case__hero {
+  position: relative; min-height: 100svh; display: grid; align-content: center;
+  padding: 110px var(--pad) 60px;
+}
+.case__intro { max-width: min(36rem, 44vw); }
+.case__name { margin-top: 18px; font: 640 clamp(64px, 7.8vw, 150px)/0.88 var(--display); letter-spacing: -0.04em; margin-left: -0.04em; width: fit-content; }
+.case__line { margin-top: 24px; font-size: clamp(18px, 1.45vw, 21px); line-height: 1.45; max-width: 30rem; }
+.facts { display: flex; flex-wrap: wrap; gap: 18px 34px; margin-top: 34px; padding-top: 18px; border-top: 1px solid var(--line); }
+.facts dt { font-size: 14px; color: var(--muted); }
+.facts dd { margin-top: 4px; font-weight: 600; }
+.case__phone { display: none; }
+
+.case__body { position: relative; padding: 4vh var(--pad) 6vh; background: linear-gradient(transparent, var(--vp-lo) 30vh); }
+.case__block {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 18px clamp(24px, 4vw, 72px);
+  max-width: 1240px; margin: 0 auto; padding: 9vh 0; border-top: 1px solid var(--line);
+}
+.case__block > h2, .case__block > .h3 { grid-column: 1; align-self: start; }
+.case__block > :not(h2) { grid-column: 2; }
+.case__block > h2 + * { grid-row: span 1; }
+.case__block p { max-width: 40rem; }
+.case__block > * + p { margin-top: 0; }
+.big { font: 500 clamp(21px, 1.8vw, 27px)/1.4 var(--display); letter-spacing: -0.01em; }
+
+.did { display: grid; gap: 0; border-top: 1px solid var(--line); max-width: 44rem; }
+.did li { position: relative; padding: 16px 0 16px 28px; border-bottom: 1px solid var(--line); }
+.did li::before { content: ''; position: absolute; left: 2px; top: 27px; width: 12px; height: 2px; background: var(--magenta); }
+.stack { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 18px; }
+.stack__label { margin-right: 6px; font-size: 14px; color: var(--muted); }
+.chip { padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; font-size: 14px; }
+
+.case__media > .walk, .case__media > figure { grid-column: 1 / -1; }
+.walk { margin-top: 10px; }
+.walk video { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 12px; background: #3A3C42; box-shadow: 0 40px 80px -40px rgba(0, 0, 0, .8); }
+.walk figcaption { margin-top: 12px; font-size: 14px; color: var(--muted); }
+
+/* Stills: one big screen, two smaller ones, the phone standing beside them. Each is built by the seam. */
+.case__media > .shots { grid-column: 1 / -1; }
+.shots { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, .86fr); gap: 28px 18px; margin-top: 34px; }
+.shot { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.shot:first-child { grid-column: 1 / 3; }
+.shot--phone { grid-column: 3; grid-row: 1 / span 2; }
+.shot__img { display: block; border-radius: 12px; overflow: hidden; background: #3A3C42; box-shadow: 0 40px 80px -40px rgba(0, 0, 0, .8); }
+.shot__img img { display: block; width: 100%; height: auto; }
+.shot--phone .shot__img { flex: 1; border-radius: 22px; }
+.shot--phone .shot__img img { height: 100%; object-fit: cover; object-position: top; }
+.shot__cap { font-size: 14px; line-height: 1.45; color: var(--muted); max-width: 52ch; }
+
+.fixed { display: grid; gap: 8px; margin-top: 6px; }
+.fixed li { position: relative; padding-left: 26px; color: var(--muted); }
+.fixed li::before { content: ''; position: absolute; left: 0; top: .62em; width: 14px; height: 2px; background: var(--magenta); }
+
+.compare { position: relative; margin-top: 18px; aspect-ratio: 16 / 10; border-radius: 12px; overflow: hidden; background: #3A3C42; touch-action: pan-y; }
+.compare__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.compare__before { position: absolute; inset: 0; clip-path: inset(0 calc(100% - var(--pos)) 0 0); }
+.compare__handle { position: absolute; top: 0; bottom: 0; left: var(--pos); width: 2px; translate: -1px 0; background: var(--magenta); box-shadow: 0 0 14px var(--magenta); pointer-events: none; }
+.compare__handle::after {
+  content: ''; position: absolute; top: 50%; left: 50%; width: 40px; height: 40px; translate: -50% -50%; border-radius: 50%;
+  background: var(--magenta); box-shadow: 0 6px 20px rgba(0, 0, 0, .4);
+}
+.compare__range { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; }
+.compare__range:focus-visible + * { outline: none; }
+.compare:has(.compare__range:focus-visible) { outline: 2px solid var(--magenta); outline-offset: 3px; }
+.compare__label { position: absolute; top: 14px; padding: 6px 10px; border-radius: 6px; background: rgba(22, 23, 26, .78); font-size: 13px; font-weight: 600; pointer-events: none; }
+.compare__label--before { left: 14px; }
+.compare__label--after { right: 14px; }
+.hint { margin-top: 10px; font-size: 14px; color: var(--muted); }
+
+.nums { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 0; border-top: 1px solid var(--line); }
+.num { display: grid; gap: 6px; padding: 20px 20px 22px 0; border-bottom: 1px solid var(--line); }
+.num__label { font-size: 15px; color: var(--muted); }
+.num__val { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 10px; font-variant-numeric: tabular-nums; }
+.num__from { font: 500 24px/1 var(--display); color: var(--muted); text-decoration: line-through; text-decoration-color: rgba(255, 255, 255, .35); }
+.num__arrow { color: var(--magenta-hi); font-weight: 600; }
+.num__to { font: 640 clamp(40px, 3.6vw, 56px)/1 var(--display); letter-spacing: -0.03em; }
+.num__unit { font: 600 18px/1 var(--display); color: var(--muted); }
+.nums + .note { margin-top: 14px; }
+
+.extra__status { margin-bottom: 4px; }
+.case__result > .h3 + p { margin-top: -6px; }
+.case__result > h2:not(:first-child) { grid-column: 1; margin-top: 18px; }
+.case__result .note { margin-top: 10px; }
+
+/* Ramses: how a message travels, an example chat, and the tools as glyphs. */
+.ramses-how > :not(h2) { grid-column: 1 / -1; }
+.ramses-how > h2 { grid-column: 1 / -1; }
+.flow { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 34px; margin-top: 18px; }
+.flow__node { position: relative; display: grid; gap: 4px; padding: 20px 18px; border: 1.5px solid rgba(255, 255, 255, .3); border-radius: 14px; background: rgba(255, 255, 255, .035); }
+.flow__node strong { font: 600 22px/1.1 var(--display); }
+.flow__node span { font-size: 15px; color: var(--muted); }
+.flow__node:not(:last-child)::after {
+  content: ''; position: absolute; top: 50%; right: -27px; width: 20px; height: 2px; background: rgba(255, 255, 255, .6);
+}
+.flow__node:not(:last-child)::before {
+  content: ''; position: absolute; top: calc(50% - 4px); right: -28px; width: 8px; height: 8px; border-top: 2px solid rgba(255, 255, 255, .6); border-right: 2px solid rgba(255, 255, 255, .6); rotate: 45deg;
+}
+.flow__node.is-hot { background: var(--magenta); border-color: var(--magenta); color: var(--ink); }
+.flow__node.is-hot span { color: var(--ink); }
+.flow__loop { margin-top: 12px; color: var(--muted); }
+.ramses-how__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: clamp(24px, 4vw, 72px); margin-top: 6vh; align-items: start; }
+.chat { max-width: 26rem; padding: 18px; border-radius: 26px; background: #202125; border: 6px solid var(--clay); }
+.chat__head { display: flex; align-items: center; gap: 12px; padding: 6px 6px 16px; border-bottom: 1px solid var(--line); }
+.chat__head strong { font: 600 22px/1 var(--display); }
+.chat__who { display: grid; gap: 3px; margin-right: auto; }
+.chat__who span { font-size: 13px; color: var(--muted); }
+/* the sun disc as a ring of nodes, as in the 3D */
+.chat__avatar { position: relative; flex: none; width: 40px; height: 40px; border-radius: 50%; background: #34232F; }
+.chat__avatar::before { content: ''; position: absolute; inset: 7px; border-radius: 50%; background: repeating-conic-gradient(rgba(255, 255, 255, .9) 0 7deg, transparent 7deg 36deg); -webkit-mask: radial-gradient(circle, transparent 0 10px, #000 10.5px); mask: radial-gradient(circle, transparent 0 10px, #000 10.5px); }
+.chat__avatar::after { content: ''; position: absolute; inset: 15px; border-radius: 50%; background: var(--magenta); }
+.chat__tag { padding: 6px 12px; border: 1.5px solid var(--magenta); border-radius: 999px; color: var(--magenta-hi); font-size: 13px; font-weight: 600; }
+.chat__list { display: grid; gap: 12px; padding-top: 16px; }
+.bubble { max-width: 86%; padding: 12px 16px; border-radius: 18px; font-size: 16px; line-height: 1.45; }
+.bubble--me { justify-self: end; background: var(--magenta); color: var(--ink); border-bottom-right-radius: 6px; }
+.bubble--bot { justify-self: start; background: #34363C; border-bottom-left-radius: 6px; }
+.plan { display: grid; gap: 6px; margin-top: 10px; }
+.plan__row { display: grid; grid-template-columns: 4.6em 1fr; padding: 7px 10px; border-radius: 9px; background: rgba(255, 255, 255, .07); font-size: 15px; }
+.plan__row b { color: var(--magenta-hi); font-weight: 600; }
+.chat__chip { justify-self: start; display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px 7px 12px; border: 1.5px solid rgba(242, 61, 190, .6); border-radius: 999px; background: rgba(242, 61, 190, .12); color: var(--magenta-hi); font-size: 14px; font-weight: 600; }
+.chat__chip::before { content: ''; width: 9px; height: 9px; border-radius: 50%; background: var(--magenta); box-shadow: 0 0 10px var(--magenta); }
+/* the chat plays out once it is on screen; the flow shows a message travelling through it */
+@media (prefers-reduced-motion: no-preference) {
+  .js .chat.play-in .chat__list > li { opacity: 0; translate: 0 10px; }
+  .js .chat.is-in .chat__list > li { animation: chat-in .45s cubic-bezier(.2, .8, .2, 1) both; animation-delay: calc(.3s + var(--i) * .75s); }
+  .flow.is-in .flow__node:not(.is-hot) { animation: flow-pass 5s ease-in-out infinite; animation-delay: calc(var(--i) * .45s); }
+}
+@keyframes chat-in { from { opacity: 0; translate: 0 10px; } to { opacity: 1; translate: 0 0; } }
+@keyframes flow-pass { 0%, 16%, 100% { border-color: rgba(255, 255, 255, .3); box-shadow: none; } 6%, 10% { border-color: var(--magenta); box-shadow: 0 0 0 4px rgba(242, 61, 190, .16); } }
+.ramses-how__own .cartouche { margin-top: 18px; }
+.own { margin-top: 20px; display: grid; gap: 8px; }
+.own li { position: relative; padding-left: 26px; }
+.own li::before { content: ''; position: absolute; left: 0; top: .62em; width: 14px; height: 2px; background: var(--magenta); }
+
+/* Next project: a big link that morphs into the next page's title. */
+.case__next { padding: 10vh var(--pad) 14vh; background: var(--vp-lo); }
+.case__next a { display: grid; gap: 8px; max-width: 1240px; margin: 0 auto; text-decoration: none; }
+.case__next-label { color: var(--muted); }
+.case__next-name { font: 640 clamp(64px, 9vw, 150px)/0.9 var(--display); letter-spacing: -0.04em; width: fit-content; transition: color .3s ease; }
+.case__next a:hover .case__next-name { color: var(--magenta-hi); }
+.case__next-line { color: var(--muted); }
+
+@media (max-width: 899px) {
+  .case__hero { min-height: 0; padding: 92px 20px 40px; align-content: start; }
+  .case__intro { max-width: none; }
+  .case__phone { display: block; width: min(62vw, 300px); margin-top: 34px; }
+  .is-ramses .case__phone { width: min(80vw, 360px); aspect-ratio: 4 / 5; border-radius: 18px; }
+  .case__body { padding: 0 20px 4vh; background: var(--vp-lo); }
+  .case__block { grid-template-columns: 1fr; padding: 7vh 0; }
+  .case__block > :not(h2), .case__block > h2, .case__result > h2:not(:first-child) { grid-column: 1; }
+  .flow { grid-template-columns: 1fr; gap: 26px; }
+  .flow__node:not(:last-child)::after { top: auto; bottom: -19px; right: auto; left: 28px; width: 2px; height: 14px; }
+  .flow__node:not(:last-child)::before { top: auto; bottom: -21px; right: auto; left: 24px; rotate: 135deg; }
+  .ramses-how__grid { grid-template-columns: 1fr; }
+  .shots { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .shot:first-child { grid-column: 1 / -1; }
+  /* the phone still sits beside its caption, so no half-empty row */
+  .shot--phone { grid-column: 1 / -1; grid-row: auto; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px; align-items: end; }
+  .case__next { padding: 8vh 20px 10vh; }
+}

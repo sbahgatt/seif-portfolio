@@ -1,0 +1,148 @@
+/* Home: one continuous film. Text on the left, the 3D scene on the right; on narrow screens the scene shows
+   through a window at the top of each section. */
+
+.hero {
+  position: relative; min-height: 100svh; display: grid; grid-template-rows: 1fr auto; gap: 32px;
+  padding: 104px var(--pad) clamp(22px, 4vh, 40px);
+}
+.hero__copy { align-self: center; max-width: min(36rem, 44vw); }
+.name { font: 640 clamp(78px, 10.6vw, 188px)/0.86 var(--display); letter-spacing: -0.04em; margin-left: -0.05em; }
+.name span { display: block; }
+.lede { margin-top: 28px; max-width: 29rem; font-size: clamp(18px, 1.45vw, 21px); line-height: 1.45; }
+.hero .actions { margin-top: 30px; }
+.open { margin-top: 22px; max-width: 29rem; font-size: 15px; color: var(--muted); }
+
+/* The four steps are a real sequence, and a scrubber for the scene. */
+.steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 clamp(12px, 2vw, 32px); }
+.steps button {
+  position: relative; display: grid; gap: 3px; width: 100%; min-height: 44px; padding: 16px 0 4px; text-align: left;
+  background: none; border: 0; cursor: pointer;
+}
+.steps button::before, .steps button::after { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 2px; }
+.steps button::before { background: var(--line); }
+.steps button::after { background: var(--magenta); transform-origin: left; transform: scaleX(var(--f, 1)); }
+.js .steps button::after { transform: scaleX(var(--f, 0)); }
+.steps__name { font: 600 18px/1.2 var(--display); color: var(--muted); transition: color .3s ease; }
+.steps__what { font-size: 14px; color: var(--muted); }
+.steps button[aria-current="step"] .steps__name, .steps button:hover .steps__name { color: var(--text); }
+
+/* ---------- work ---------- */
+.work { position: relative; padding: 18vh var(--pad) 16vh; }
+.work__head { max-width: 34rem; }
+.work__head .intro { margin-top: 18px; color: var(--muted); }
+.list { margin-top: 7vh; max-width: min(36rem, 44vw); }
+.project { position: relative; display: grid; gap: 0; min-height: 56svh; align-content: center; padding: 30px 0; }
+.project__link {
+  display: grid; gap: 12px; padding: 26px; margin: 0 -26px; border-radius: 14px; text-decoration: none;
+  transition: background .45s ease;
+}
+.project.is-on .project__link { background: rgba(255, 255, 255, .055); }
+.project__name { font: 620 clamp(46px, 4.8vw, 80px)/0.95 var(--display); letter-spacing: -0.035em; color: rgba(255, 255, 255, .5); transition: color .45s ease; width: fit-content; }
+.project.is-on .project__name, .project__link:hover .project__name, .project__link:focus-visible .project__name { color: var(--text); }
+.project__what { font-size: 18px; max-width: 31rem; }
+.project__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; font-size: 15px; color: var(--muted); }
+.project__open { margin-left: auto; color: var(--text); font-weight: 600; text-decoration: underline; text-decoration-color: var(--magenta); text-underline-offset: 5px; text-decoration-thickness: 2px; }
+.project__link:hover .project__open { color: var(--magenta-hi); }
+.project .cartouche { margin: 4px 0 0; }
+.project__media { display: none; }
+
+/* ---------- how I work, about, contact ---------- */
+.how, .about, .contact { position: relative; min-height: 100svh; padding: 18vh var(--pad); display: grid; align-content: center; }
+.section__window { display: none; }
+.how__copy, .about__copy, .contact__copy { max-width: min(36rem, 46vw); }
+.how .intro, .about .intro, .contact .intro { margin-top: 22px; }
+.how__steps { margin-top: 40px; display: grid; gap: 4px; counter-reset: step; }
+.how__step {
+  position: relative; display: grid; grid-template-columns: 2.4em 1fr; gap: 0 14px; padding: 16px 0 18px;
+  border-top: 1px solid var(--line); counter-increment: step; transition: opacity .4s ease;
+}
+.how__step::before { content: counter(step); grid-row: span 2; font: 600 16px/1.4 var(--display); color: var(--muted); }
+.how__step::after { content: ''; position: absolute; left: 0; top: -1px; height: 2px; width: 100%; background: var(--magenta); transform-origin: left; transform: scaleX(0); transition: transform .6s var(--ease); }
+.how__step.is-on::after { transform: scaleX(1); }
+.how__step.is-on::before { color: var(--magenta-hi); }
+.how__step h3 { font: 600 21px/1.3 var(--display); }
+.how__step p { margin-top: 4px; color: var(--muted); }
+.how__step.is-on p { color: var(--text); }
+
+.about__copy > p + p { margin-top: 16px; }
+.xp { margin-top: 30px; border-top: 1px solid var(--line); }
+.xp li { display: grid; grid-template-columns: 11em 1fr; gap: 2px 16px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.xp__org { font: 600 17px/1.35 var(--display); grid-row: span 2; }
+.xp__role { font-size: 16px; }
+.xp__when { font-size: 14px; color: var(--muted); }
+.about__langs { margin-top: 24px; }
+.about__open { margin-top: 8px; color: var(--muted); }
+.about .btn { margin-top: 26px; }
+/* career version: what Seif is looking for, laid out like the experience list */
+.looking__title { margin-top: 34px; font: 600 19px/1.3 var(--display); }
+.looking { margin-top: 12px; border-top: 1px solid var(--line); }
+.looking li { display: grid; grid-template-columns: 11em 1fr; gap: 2px 16px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.looking__what { font: 600 17px/1.35 var(--display); grid-row: span 2; }
+.looking__when { font-size: 16px; }
+.looking__note { font-size: 14px; color: var(--muted); }
+/* business version: what Seif builds, each with the projects that show it */
+.services { margin-top: 34px; border-bottom: 1px solid var(--line); }
+.service { padding: 18px 0 20px; border-top: 1px solid var(--line); }
+.service__name { font: 600 21px/1.3 var(--display); }
+.service p { margin-top: 6px; }
+.service__proof { font-size: 15px; color: var(--muted); }
+.service__proof a { color: var(--text); text-decoration: underline; text-decoration-color: var(--magenta); text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
+.service__proof a:hover { color: var(--magenta-hi); }
+.about__who { margin-top: 28px; }
+.contact__start { margin-top: 30px; }
+
+.contact { min-height: 110svh; }
+
+@media (min-width: 900px) and (max-width: 1180px) {
+  .hero__copy, .list, .how__copy, .about__copy, .contact__copy { max-width: 46vw; }
+  .xp li, .looking li { grid-template-columns: 1fr; }
+  .xp__org, .looking__what { grid-row: auto; }
+}
+
+/* ---------- stacked layout: tablets and phones ---------- */
+@media (max-width: 899px) {
+  .tag--cap { display: none; } /* the project name sits right above the steps here; the list below names it */
+  .hero { grid-template-rows: auto auto; align-content: start; gap: 26px; padding: 46svh 20px 28px; }
+  .steps { order: -1; gap: 0 10px; }
+  .steps button { padding-top: 12px; }
+  .steps__name { font-size: 15px; }
+  .steps__what { display: none; }
+  .hero__copy { max-width: none; }
+  .name { font-size: min(19vw, 150px); }
+  .lede { margin-top: 18px; font-size: 18px; }
+  .hero .actions { margin-top: 22px; }
+  .btn { flex: 1 1 auto; }
+  .open { margin-top: 16px; }
+
+  .work { padding: 12vh 20px 10vh; background: linear-gradient(transparent, var(--vp-lo) 18vh); }
+  .list { max-width: none; margin-top: 5vh; }
+  .project { min-height: 0; padding: 28px 0 36px; border-top: 1px solid var(--line); }
+  .project__link { padding: 0; margin: 0; background: none !important; }
+  .project__name { color: var(--text); font-size: min(15vw, 84px); }
+  .project__media { display: block; width: min(62vw, 300px); margin-top: 26px; }
+  /* Ramses' bust is a 4:5 card, not a tall phone: it can take the full width */
+  .project__media.loop--bust { width: min(100%, 400px); }
+  .project .cartouche { margin-top: 14px; }
+
+  .how, .about, .contact { min-height: 0; padding: 0 20px 12vh; align-content: start; }
+  .section__window { display: block; height: 58svh; }
+  .how__copy, .about__copy, .contact__copy { max-width: 40rem; position: relative; }
+  .how__copy::before, .about__copy::before, .contact__copy::before {
+    content: ''; position: absolute; z-index: -1; inset: -40px -20px -12vh;
+    background: linear-gradient(rgba(43, 45, 50, 0), rgba(43, 45, 50, .94) 40px, var(--vp-lo) 120px);
+  }
+}
+@media (max-width: 560px) {
+  .xp li, .looking li { grid-template-columns: 1fr; }
+  .xp__org, .looking__what { grid-row: auto; }
+  .project__open { margin-left: 0; width: 100%; }
+}
+
+/* ---------- 404 ---------- */
+.lost { min-height: 100svh; display: grid; align-content: center; padding: 110px var(--pad) 80px; }
+.lost__copy { max-width: min(34rem, 46vw); }
+.lost__code { font: 640 clamp(90px, 14vw, 220px)/0.85 var(--display); letter-spacing: -0.05em; color: transparent; -webkit-text-stroke: 1.5px rgba(255, 255, 255, .6); }
+.lost .h2 { margin-top: 18px; }
+.lost .intro { margin-top: 14px; color: var(--muted); }
+.lost .actions { margin-top: 30px; }
+@media (max-width: 899px) { .lost { padding-top: 50svh; align-content: start; } .lost__copy { max-width: none; } }

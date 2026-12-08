@@ -1,0 +1,50 @@
+/* /cv: the same type and accent as the site, on a sheet of paper. Prints on A4 without the page chrome. */
+
+.cv { padding: 96px var(--pad) 80px; }
+.cv__tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; max-width: 900px; margin: 0 auto 26px; }
+.cv__actions { display: flex; flex-wrap: wrap; gap: 10px; }
+
+.sheet {
+  max-width: 900px; margin: 0 auto; padding: clamp(28px, 6vw, 64px); border-radius: 6px;
+  background: #F6F6F4; color: #1B1C1F; box-shadow: 0 40px 90px -40px rgba(0, 0, 0, .8);
+  font: 400 15px/1.5 var(--sans);
+}
+.sheet a { color: inherit; text-decoration-color: var(--magenta); text-underline-offset: 3px; }
+.sheet__head { padding-bottom: 22px; border-bottom: 2px solid #1B1C1F; position: relative; }
+.sheet__head::after { content: ''; position: absolute; left: 0; bottom: -2px; width: 72px; height: 2px; background: var(--magenta); }
+.sheet__name { font: 640 clamp(40px, 6vw, 60px)/0.95 var(--display); letter-spacing: -0.035em; }
+.sheet__role { margin-top: 10px; font-size: 16px; max-width: 40rem; }
+.sheet__contact { display: flex; flex-wrap: wrap; gap: 4px 18px; margin-top: 14px; font-size: 14px; }
+.sheet__contact .todo { color: #8A1C6C; font-style: italic; }
+.sheet__block { padding-top: 20px; }
+.sheet__block h2 { font: 650 13px/1 var(--display); letter-spacing: .02em; color: #A01A7D; margin-bottom: 10px; }
+.sheet__list { display: grid; gap: 10px; }
+.sheet__line { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; }
+.sheet__line strong { font: 650 16px/1.3 var(--display); }
+.sheet__when { margin-left: auto; font-size: 13.5px; color: #55585F; }
+.sheet__what { color: #2E3035; max-width: 44rem; }
+.sheet__cols { display: grid; grid-template-columns: 1fr 1fr; gap: 0 36px; }
+.sheet__tools { display: grid; gap: 4px; }
+.sheet__tools strong { display: inline-block; min-width: 9em; margin-right: 8px; font-weight: 650; }
+.sheet__looking p { font: 550 16px/1.4 var(--display); }
+
+@media (max-width: 640px) {
+  .cv { padding: 80px 12px 40px; }
+  .sheet__cols { grid-template-columns: 1fr; }
+  .sheet__when { margin-left: 0; width: 100%; }
+  .sheet__tools strong { display: block; }
+}
+
+@page { size: A4; margin: 11mm 13mm; }
+@media print {
+  :root { color-scheme: light; }
+  html, body { background: #fff !important; }
+  body::before, .nav, .foot, .skip, .no-print { display: none !important; }
+  .cv { padding: 0; }
+  .sheet { max-width: none; padding: 0; box-shadow: none; background: #fff; font-size: 10pt; }
+  .sheet__name { font-size: 30pt; }
+  .sheet__block { padding-top: 10pt; break-inside: avoid; }
+  .sheet__list li { break-inside: avoid; }
+  .sheet a { text-decoration: none; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}

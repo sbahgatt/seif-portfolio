@@ -1,0 +1,11 @@
+# Static site. Netlify runs the build and serves dist/.
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+  # hidden: noindex everywhere (the CV link phase). Change to "launched" only at launch (LAUNCH-CHECKLIST.md).
+  SITE_MODE = "hidden"
+  # Which version: career (the default) or business. Never set it here: the business site sets SITE_AUDIENCE =
+  # "business" (and its SITE_URL) in its own Netlify environment variables, so one repository serves both sites.
