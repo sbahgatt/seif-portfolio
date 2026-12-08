@@ -1,4 +1,4 @@
-// About: the Mediterranean in clay, built from east to west, with the route Alexandria → Lyon in magenta and
+// About: the Mediterranean in clay, built from east to west, with the route Cairo → Lyon in magenta and
 // the next stop, Paris, dashed. The business version has no next stop (next: false): it ends in Lyon.
 import * as THREE from 'three'
 import med from './med.json'
@@ -9,14 +9,14 @@ const K = Math.cos((LAT0 * Math.PI) / 180)
 const px = (lon: number) => (lon - LON0) * K
 const pz = (lat: number) => -(lat - LAT0)
 
-type Place = 'alexandria' | 'lyon' | 'paris'
-const PLACES: Record<Place, [number, number]> = { alexandria: [29.92, 31.2], lyon: [4.83, 45.76], paris: [2.35, 48.86] }
+type Place = 'cairo' | 'lyon' | 'paris'
+const PLACES: Record<Place, [number, number]> = { cairo: [31.24, 30.04], lyon: [4.83, 45.76], paris: [2.35, 48.86] }
 const LAND_DEPTH = 0.32, BEVEL = 0.06
 const LAND_TOP = LAND_DEPTH + BEVEL * 2
 
-// Sea crossing, then up the Rhône. Heights are above the land surface.
+// Up the Nile delta, the sea crossing, then up the Rhône. Heights are above the land surface.
 const ROUTE: [number, number, number][] = [
-  [29.92, 31.2, 0.04], [28.6, 32.1, 0.55], [25.5, 33.6, 1.15], [21.0, 34.9, 1.5], [16.5, 36.0, 1.5],
+  [31.24, 30.04, 0.04], [30.7, 30.85, 0.22], [29.4, 31.75, 0.5], [27.6, 32.6, 0.85], [25.5, 33.6, 1.15], [21.0, 34.9, 1.5], [16.5, 36.0, 1.5],
   [12.0, 37.25, 1.25], [9.7, 38.55, 1.0], [7.6, 41.2, 0.7], [5.6, 42.9, 0.3], [5.0, 43.38, 0.06],
   [4.63, 43.68, 0.04], [4.81, 43.95, 0.04], [4.75, 44.56, 0.04], [4.89, 44.93, 0.04], [4.87, 45.52, 0.04],
   [4.83, 45.76, 0.04],
@@ -83,7 +83,7 @@ export function createMap(originX: number, next = true) {
   const tagAt = (p: Place) => at(p, LAND_TOP + 1.55)
 
   let built = 0
-  const op = { alexandria: 0, lyon: 0, paris: 0 }
+  const op = { cairo: 0, lyon: 0, paris: 0 }
   return {
     group,
     set(b: number) { built = b },
@@ -99,10 +99,10 @@ export function createMap(originX: number, next = true) {
       head.position.copy(routeCurve.getPointAt(r))
       const n = clamp01((built - 0.88) / 0.12)
       dashMat.opacity = 0.95 * n
-      pins.alexandria.scale.y = Math.max(0.001, eO(clamp01((built - 0.3) / 0.15)))
+      pins.cairo.scale.y = Math.max(0.001, eO(clamp01((built - 0.3) / 0.15)))
       pins.lyon.scale.y = Math.max(0.001, eO(clamp01((built - 0.85) / 0.12)))
       if (pins.paris) pins.paris.scale.y = Math.max(0.001, eO(n))
-      op.alexandria = pins.alexandria.scale.y
+      op.cairo = pins.cairo.scale.y
       op.lyon = pins.lyon.scale.y
       op.paris = n
     },

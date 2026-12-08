@@ -21,19 +21,17 @@ export const SERVICES: { name: T; text: T; proof: { slug: string; note?: T }[] }
     },
     proof: [
       { slug: 'rvrs' },
-      { slug: 'byzahdeh', note: { en: 'pitch', fr: 'pitch' } },
-      { slug: 'milk-and-pug', note: { en: 'concept', fr: 'concept' } },
+      { slug: 'byzahdeh', note: { en: 'launching soon', fr: 'lancement bientôt' } },
     ],
   },
   {
     name: { en: 'Apps', fr: 'Applis' },
     text: {
-      en: 'What your customers use on their phone: booking a table, ordering, your brand’s own app.',
-      fr: 'Ce que vos clients utilisent sur leur téléphone : réserver une table, commander, l’appli de votre marque.',
+      en: 'What your customers use on their phone: ordering, a loyalty card, your brand’s own app.',
+      fr: 'Ce que vos clients utilisent sur leur téléphone : commander, une carte de fidélité, l’appli de votre marque.',
     },
     proof: [
       { slug: 'rvrs', note: { en: 'app in progress', fr: 'appli en cours' } },
-      { slug: 'milk-and-pug', note: { en: 'table booking, concept', fr: 'réservation, concept' } },
     ],
   },
   {
@@ -47,8 +45,8 @@ export const SERVICES: { name: T; text: T; proof: { slug: string; note?: T }[] }
 ]
 
 export const WHO: T = {
-  en: 'I’m Seif, born in Alexandria and based in Lyon. Before I built RVRS’s website, I ran its marketing, so I build with the business in mind.',
-  fr: 'Je suis Seif, né à Alexandrie et basé à Lyon. Avant de construire le site de RVRS, je m’occupais de son marketing : je construis en pensant au business.',
+  en: 'I’m Seif. I grew up in Cairo and I’m based in Lyon. Before I built RVRS’s website, I worked on its marketing, so I build with the business in mind.',
+  fr: 'Je suis Seif. J’ai grandi au Caire et je vis à Lyon. Avant de construire le site de RVRS, j’ai travaillé sur son marketing : je construis en pensant au business.',
 }
 
 /** "Start a project": an email to Seif with six short questions. It asks; it never shows a price. */

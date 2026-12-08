@@ -2,7 +2,7 @@
 
 **The website is launching soon.**
 
-My personal site: four projects built in front of you in 3D, each with its case study, plus my CV. English and
+My personal site: three projects built in front of you in 3D, each with its case study, plus my CV. English and
 French. Shared by link only for now (see `LAUNCH-CHECKLIST.md`).
 
 It comes in **two versions**, built from the same code, each with its own link:
@@ -73,6 +73,6 @@ JavaScript runs. The 3D loads afterwards, and people who ask for reduced motion 
 ## Rules this site follows
 
 - Only true facts. Concepts and pitches are labelled as such; no invented numbers, clients or quotes.
-- No photos from the Milk & Pug café, and nothing private from Ramses.
+- Nothing private from Ramses.
 - No CV, studies or "looking for" line on the business version.
 - Nothing is deployed or pushed without my OK.

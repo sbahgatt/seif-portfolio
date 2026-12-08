@@ -32,7 +32,7 @@ const S = {
   ship: { en: 'Ship', fr: 'Mise en ligne' },
   shipWhat: { en: 'Fast, tested, online', fr: 'Rapide, testé, en ligne' },
   // work
-  workTitle: { en: 'Four projects, each built from a brief', fr: 'Quatre projets, chacun né d’un brief' },
+  workTitle: { en: 'Three projects, each built from a brief', fr: 'Trois projets, chacun né d’un brief' },
   workIntro: {
     en: 'Each one started with a real problem. Scroll, and each one is built in front of you.',
     fr: 'Chacun est parti d’un vrai problème. Faites défiler : chacun se construit sous vos yeux.',
@@ -67,12 +67,15 @@ const S = {
   experience: { en: 'Experience', fr: 'Expérience' },
   education: { en: 'Education', fr: 'Formation' },
   languages: { en: 'Languages', fr: 'Langues' },
-  tools: { en: 'Tools', fr: 'Outils' },
+  skills: { en: 'Skills', fr: 'Compétences' },
+  activities: { en: 'Activities', fr: 'Activités' },
+  coursework: { en: 'Coursework', fr: 'Enseignements' },
   projects: { en: 'Projects', fr: 'Projets' },
   lookingFor: { en: 'Looking for', fr: 'Recherche' },
   // contact
   email: { en: 'Email', fr: 'E-mail' },
   linkedin: { en: 'LinkedIn', fr: 'LinkedIn' },
+  github: { en: 'GitHub', fr: 'GitHub' },
   phone: { en: 'Phone', fr: 'Téléphone' },
   toAdd: { en: 'to add', fr: 'à ajouter' },
 } satisfies Record<string, T>

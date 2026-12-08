@@ -49,6 +49,7 @@ export function contactLinks(l: Lang, cvHref?: string): Html {
   return html`<ul class="contact__list">
   ${item(s('email', l), CONTACT.email, `mailto:${CONTACT.email}`, 'is-email')}
   ${item(s('linkedin', l), CONTACT.linkedin.replace(/^https?:\/\/(www\.)?/, ''), CONTACT.linkedin, 'is-linkedin')}
+  ${item(s('github', l), CONTACT.github.replace(/^https?:\/\//, ''), CONTACT.github, 'is-github')}
   ${item(s('phone', l), CONTACT.phone, `tel:${CONTACT.phone.replace(/[^+\d]/g, '')}`, 'is-phone')}
   ${cvHref ? html`<li><a class="contact__link" href="${cvHref}"><span class="contact__label">${s('cv', l)}</span><span class="contact__value">${l === 'en' ? 'Open my CV' : 'Ouvrir mon CV'}</span></a></li>` : ''}
 </ul>`

@@ -1,4 +1,4 @@
-import { PERSON, SITE_URL, CAREER } from '../config/site'
+import { PERSON, SITE_URL, CAREER, CONTACT } from '../config/site'
 import { PROJECTS, type Lang } from '../data/projects'
 import { ROLE, OPEN_TO, LOOKING_FOR, EXPERIENCE, LANGUAGES } from '../data/cv'
 import { BASED, START, SERVICES, WHO, startHref } from '../data/audience'
@@ -50,7 +50,7 @@ export function home(l: Lang): string {
   <span class="tag tag--dim" data-tag="laptop">1440 × 900</span>
   <span class="tag tag--dim" data-tag="phone">390 × 844</span>
   <span class="tag tag--cap" data-tag="caption"><strong></strong><span></span></span>
-  <span class="tag tag--place" data-tag="alexandria">Alexandria</span>
+  <span class="tag tag--place" data-tag="cairo">Cairo</span>
   <span class="tag tag--place" data-tag="lyon">Lyon</span>
   ${CAREER ? html`<span class="tag tag--place tag--next" data-tag="paris">Paris</span>` : ''}
   <span class="tag tag--brief" data-tag="brief">${CAREER ? (l === 'en' ? 'Next step' : 'La suite') : l === 'en' ? 'Your project' : 'Votre projet'}</span>
@@ -151,10 +151,10 @@ export function home(l: Lang): string {
       name: PERSON.name,
       url: SITE_URL + '/',
       jobTitle: l === 'en' ? 'Web, app and AI agent developer' : 'Développeur web, applis et agents IA',
-      birthPlace: 'Alexandria, Egypt',
       homeLocation: { '@type': 'Place', name: 'Lyon, France' },
       ...(CAREER ? { alumniOf: { '@type': 'CollegeOrUniversity', name: 'Université Lumière Lyon 2' } } : {}),
-      knowsLanguage: ['fr', 'en', 'ar'],
+      knowsLanguage: ['ar', 'en', 'fr', 'es'],
+      sameAs: [CONTACT.linkedin, CONTACT.github],
     },
   })
 }
@@ -164,13 +164,13 @@ function aboutCareer(l: Lang) {
   return html`<section class="about" id="about" data-act="about" aria-labelledby="about-title">
     <div class="section__window" aria-hidden="true"></div>
     <div class="about__copy">
-      <h2 id="about-title" class="h2 seam-in">${l === 'en' ? 'From Alexandria to Lyon. Next stop, Paris.' : 'D’Alexandrie à Lyon. Prochain arrêt, Paris.'}</h2>
+      <h2 id="about-title" class="h2 seam-in">${l === 'en' ? 'From Cairo to Lyon. Next stop, Paris.' : 'Du Caire à Lyon. Prochain arrêt, Paris.'}</h2>
       <p class="intro">${l === 'en'
-        ? 'I was born in Alexandria, Egypt, and I’ve lived in Lyon since 2024. I’m in the final year of a dual degree at Université Lumière Lyon 2, with a Computer Science major and an Information & Communication minor, graduating in summer 2027.'
-        : 'Je suis né à Alexandrie, en Égypte, et je vis à Lyon depuis 2024. Je suis en dernière année d’un double diplôme à l’Université Lumière Lyon 2, majeure informatique et mineure information et communication, diplôme à l’été 2027.'}</p>
+        ? 'I grew up in Cairo, Egypt, and I’ve lived in Lyon since 2024. I’m in the final year of a dual degree at Université Lumière Lyon 2, with a Computer Science major and an Information & Communication minor, graduating in July 2027.'
+        : 'J’ai grandi au Caire, en Égypte, et je vis à Lyon depuis 2024. Je suis en dernière année d’un double diplôme à l’Université Lumière Lyon 2, majeure informatique et mineure information et communication, diplôme en juillet 2027.'}</p>
       <p>${l === 'en'
-        ? 'I work where technology meets business. Before building RVRS’s website, I ran its marketing: campaigns, events and filming ads.'
-        : 'Je travaille là où la technologie rencontre le business. Avant de construire le site de RVRS, je m’occupais de son marketing : campagnes, événements et tournages de publicités.'}</p>
+        ? 'I work where technology meets business. Before building RVRS’s website, I worked on its marketing: campaigns, events and filming ads.'
+        : 'Je travaille là où la technologie rencontre le business. Avant de construire le site de RVRS, j’ai travaillé sur son marketing : campagnes, événements et tournages de publicités.'}</p>
       <ul class="xp">
         ${EXPERIENCE.map((x) => html`<li><span class="xp__org">${x.org}</span><span class="xp__role">${t(x.role, l)}</span><span class="xp__when">${t(x.when, l)}, ${t(x.where, l)}</span></li>`)}
       </ul>
@@ -206,5 +206,5 @@ function aboutBusiness(l: Lang) {
 
 const languages = (l: Lang) =>
   (l === 'en' ? 'I speak ' : 'Je parle ') +
-  LANGUAGES.map((x) => (l === 'fr' ? t(x, l).replace(/^./, (c) => c.toLowerCase()) : t(x, l))).join(', ').replace(/, ([^,]*)$/, l === 'en' ? ' and $1' : ' et $1') +
+  LANGUAGES.map((x) => (l === 'fr' ? t(x.name, l).toLowerCase() : t(x.name, l)) + (x.inline ? ` (${t(x.level, l)})` : '')).join(', ').replace(/, ([^,]*)$/, l === 'en' ? ' and $1' : ' et $1') +
   '.'

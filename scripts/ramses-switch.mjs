@@ -12,7 +12,7 @@ await page.goto('http://localhost:5200/', { waitUntil: 'networkidle0' })
 const wait = (ms) => new Promise((r) => setTimeout(r, ms))
 const go = (sel) => page.evaluate((sel) => { const el = document.querySelector(sel); window.scrollTo(0, el.getBoundingClientRect().top + scrollY - innerHeight * 0.3) }, sel)
 await wait(4000)
-await go('.project[data-project=milk-and-pug]'); await wait(3000)
+await go('.project[data-project=byzahdeh]'); await wait(3000)
 await go('.project[data-project=ramses]')
 const files = []
 for (let k = 0; k < 12; k++) { await wait(400); const f = `${out}-${k}.png`; await page.screenshot({ path: f }); files.push(f) }

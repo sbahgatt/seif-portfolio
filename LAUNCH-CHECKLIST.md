@@ -24,7 +24,7 @@ for the career site and `dist-business/` (after `npm run build:business`) for th
 
 1. [ ] Contact details filled in `src/config/site.ts`, then the CV PDFs regenerated:
    `node scripts/make-cv-pdf.mjs`.
-2. [ ] Each client has said yes to being shown (RVRS, ByZahdeh, Milk & Pug). Until then their recordings stay in
+2. [ ] Each client has said yes to being shown (RVRS, ByZahdeh). Until then their recordings stay in
    `public/media/`, out of git.
 3. [ ] Seif creates the two Netlify sites and confirms both addresses (`seifbahgat.netlify.app` was free on
    5 Dec 2026). If either differs from `src/config/site.ts`, set `SITE_URL` in that site's environment variables

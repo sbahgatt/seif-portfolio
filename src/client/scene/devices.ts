@@ -5,7 +5,7 @@ import { clay, seam, slab, dashedBox, shadowPlane, clamp01, eIO, eO } from './cl
 import { drawLayout, drawPlaceholder, drawRamsesChat, canvasTexture, videoScreen, type ScreenMedia } from './textures'
 import { createPharaoh, loadPharaohMesh, type Pharaoh } from './pharaoh'
 
-export type Slug = 'ramses' | 'rvrs' | 'byzahdeh' | 'milk-and-pug'
+export type Slug = 'ramses' | 'rvrs' | 'byzahdeh'
 
 const SCREEN_VS = /* glsl */ `
 varying vec2 vUv;
@@ -180,7 +180,7 @@ export function createDevices(renderer: THREE.WebGLRenderer, opts: { lang: 'en' 
     if (!SCREENS[slug]) {
       if (slug === 'ramses') SCREENS[slug] = { phone: { texture: chat, play() {}, pause() {} } }
       else {
-        const name = slug === 'milk-and-pug' ? 'Milk & Pug' : slug === 'rvrs' ? 'RVRS' : 'ByZahdeh'
+        const name = slug === 'rvrs' ? 'RVRS' : 'ByZahdeh'
         // Only ask for files the page says exist (data-screens), so a project still being recorded never 404s.
         const has = (f: string) => FILES.has(`${slug}/${f}`)
         const screen = (kind: 'desktop' | 'phone') => videoScreen(`/media/${slug}/loop-${kind}`, {

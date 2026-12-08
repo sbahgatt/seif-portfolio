@@ -103,37 +103,6 @@ export const STILLS: Partial<Record<Slug, Still[]>> = {
       },
     },
   ],
-  'milk-and-pug': [
-    {
-      file: 'still-tour-desktop.webp',
-      alt: {
-        en: 'Inside the 3D café during the 10-second tour: guests at their tables, pendant lamps and a pug.',
-        fr: 'Dans le café en 3D pendant la visite de dix secondes : des clients à table, des suspensions et un carlin.',
-      },
-    },
-    {
-      file: 'still-table-desktop.webp',
-      alt: {
-        en: 'Booking, step 4: the café in 3D from above, with the chosen table lit in mustard.',
-        fr: 'Réservation, étape 4 : le café en 3D vu d’en haut, avec la table choisie en moutarde.',
-      },
-    },
-    {
-      file: 'still-404-desktop.webp',
-      alt: {
-        en: 'The 404 page: “Myrtillo a mangé cette page.”, with the pug drawn beside a torn ticket.',
-        fr: 'La page 404 : « Myrtillo a mangé cette page. », avec le carlin dessiné près d’un ticket déchiré.',
-      },
-    },
-    {
-      file: 'still-hero-phone.webp',
-      phone: true,
-      alt: {
-        en: 'On a phone: the pancake stack under the headline, with the sweet or savoury switch.',
-        fr: 'Sur téléphone : la pile de pancakes sous le titre, avec le choix sucré ou salé.',
-      },
-    },
-  ],
 }
 
 /** The media files of every project that the 3D screens may load, as "slug/file" (used to avoid 404s). */

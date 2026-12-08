@@ -207,7 +207,7 @@ export function startWorld(lang: 'en' | 'fr') {
   const tagsBox = document.querySelector<HTMLElement>('.tags')!
   const devTags = devices.tags({ laptop: tagEl('laptop'), phone: tagEl('phone'), caption: tagEl('caption') })
   const capName = tagEl('caption').querySelector('strong')!, capStatus = tagEl('caption').querySelector('span')!
-  const mapTags = map.tags({ alexandria: tagEl('alexandria'), lyon: tagEl('lyon'), paris: tagIf('paris') })
+  const mapTags = map.tags({ cairo: tagEl('cairo'), lyon: tagEl('lyon'), paris: tagIf('paris') })
   const briefTags = brief.tags(tagEl('brief'))
   const v3 = new THREE.Vector3()
   const place = (t: { el: HTMLElement; obj: THREE.Object3D; at: THREE.Vector3; op: () => number }, scale: number) => {

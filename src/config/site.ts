@@ -40,6 +40,7 @@ const LOCAL: { phone?: string } = (() => {
 export const CONTACT = {
   email: 'seifobahgat1@gmail.com',
   linkedin: 'https://www.linkedin.com/in/seif-bahgat-418b33369', // full URL, no trailing slash
+  github: 'https://github.com/sbahgatt',
   phone: LOCAL.phone || '', // with country code, from contact.local.json
 }
 

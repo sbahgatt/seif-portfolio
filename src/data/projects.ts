@@ -3,7 +3,7 @@
 
 export type Lang = 'en' | 'fr'
 export type T = { en: string; fr: string }
-export type Slug = 'ramses' | 'rvrs' | 'byzahdeh' | 'milk-and-pug'
+export type Slug = 'ramses' | 'rvrs' | 'byzahdeh'
 
 export type Project = {
   slug: Slug
@@ -157,13 +157,13 @@ export const PROJECTS: Project[] = [
   {
     slug: 'byzahdeh',
     name: 'ByZahdeh',
-    status: 'pitch',
-    statusText: { en: 'Pitch, in progress', fr: 'Proposition en cours' },
+    status: 'soon',
+    statusText: { en: 'Launching soon', fr: 'Lancement bientôt' },
     kind: { en: 'Website', fr: 'Site web' },
     year: '2026',
     line: {
-      en: 'Website pitch for a takeaway charcoal grill and butcher opening in Amman, with orders sent straight to WhatsApp.',
-      fr: 'Proposition de site pour un grill au charbon à emporter et une boucherie qui ouvre à Amman, avec les commandes envoyées directement sur WhatsApp.',
+      en: 'Website for a takeaway charcoal grill and butcher opening in Amman, with orders sent straight to WhatsApp.',
+      fr: 'Site pour un grill au charbon à emporter et une boucherie qui ouvre à Amman, avec les commandes envoyées directement sur WhatsApp.',
     },
     problem: {
       en: 'A new grill with no website yet. In Amman, people order on WhatsApp, so the site had to make that effortless, in English and in Jordanian Arabic.',
@@ -200,76 +200,16 @@ export const PROJECTS: Project[] = [
       fixed: [],
     },
     result: {
-      en: 'The pitch was finished on 5 December 2026. Nothing is signed yet.',
-      fr: 'La proposition a été terminée le 5 décembre 2026. Rien n’est encore signé.',
+      en: 'Finished on 5 December 2026. Launching soon.',
+      fr: 'Terminé le 5 décembre 2026. Lancement bientôt.',
     },
     next: {
-      en: 'Presenting it to ByZahdeh. Their feedback decides the rest.',
-      fr: 'La présenter à ByZahdeh. Leur retour décidera de la suite.',
+      en: 'The launch.',
+      fr: 'Le lancement.',
     },
     note: {
       en: 'The ByZahdeh logo is not my work.',
       fr: 'Le logo de ByZahdeh n’est pas de moi.',
-    },
-  },
-  {
-    slug: 'milk-and-pug',
-    name: 'Milk & Pug',
-    status: 'pitch',
-    statusText: { en: 'Concept, pitch demo', fr: 'Concept, démo de pitch' },
-    kind: { en: 'Web app', fr: 'Appli web' },
-    year: '2026',
-    line: {
-      en: 'A concept I built to pitch a brunch café in Vieux-Lyon: book a table on a 3D floor plan, then pay at the table by QR code.',
-      fr: 'Un concept construit pour un brunch du Vieux-Lyon : réserver sa table sur un plan en 3D, puis payer à table par QR code.',
-    },
-    problem: {
-      en: 'A pitch, to show a brunch café what its own site could do: book a table in a few taps, and pay at the table without queueing at the counter.',
-      fr: 'Une proposition, pour montrer à un café-brunch ce que son site pourrait faire : réserver en quelques gestes, et payer à table sans faire la queue au comptoir.',
-    },
-    did: [
-      {
-        en: 'A 3D pancake stack you can spin, with blueberries on tap and a sweet or savoury switch.',
-        fr: 'Une pile de pancakes en 3D qu’on fait tourner, avec des myrtilles au toucher et un choix sucré ou salé.',
-      },
-      {
-        en: 'A 10-second 3D walk into the café.',
-        fr: 'Une entrée de dix secondes dans le café, en 3D.',
-      },
-      {
-        en: 'Booking in 6 steps, with the table picked on a 3D model of the café or on a floor plan.',
-        fr: 'Une réservation en 6 étapes, avec la table choisie sur le café en 3D ou sur un plan.',
-      },
-      {
-        en: 'A QR scan-to-pay demo: pay your part, split equally, or pay for everyone.',
-        fr: 'Une démo de paiement par QR : payer sa part, partager à parts égales ou tout régler.',
-      },
-      {
-        en: 'Every page prerendered. Fully mocked: no real bookings or payments.',
-        fr: 'Toutes les pages prérendues. Entièrement simulé : aucune vraie réservation ni aucun vrai paiement.',
-      },
-    ],
-    stack: ['React 19', 'React Three Fiber', 'GSAP', 'Lenis', 'Tailwind'],
-    numbers: [
-      { label: { en: 'Performance', fr: 'Performance' }, to: 99, better: 'up' },
-      { label: { en: 'Accessibility', fr: 'Accessibilité' }, to: 100, better: 'up' },
-      { label: { en: 'Best practices', fr: 'Bonnes pratiques' }, to: 100, better: 'up' },
-    ],
-    numbersNote: {
-      en: 'Lighthouse, mobile, lab test on my machine.',
-      fr: 'Lighthouse, mobile, test en laboratoire sur ma machine.',
-    },
-    result: {
-      en: 'A working demo, built to be shown. It’s a concept: nothing is signed.',
-      fr: 'Une démo fonctionnelle, faite pour être montrée. C’est un concept : rien n’est signé.',
-    },
-    next: {
-      en: 'Showing it to the café.',
-      fr: 'La montrer au café.',
-    },
-    note: {
-      en: 'The café’s own photos are left out on purpose.',
-      fr: 'Les photos du café sont volontairement absentes.',
     },
   },
 ]

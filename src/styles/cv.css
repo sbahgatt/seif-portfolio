@@ -1,50 +1,86 @@
-/* /cv: the same type and accent as the site, on a sheet of paper. Prints on A4 without the page chrome. */
+/* /cv: the same type and accent as the site, on a sheet of paper. Prints on one A4 page without the page chrome. */
 
 .cv { padding: 96px var(--pad) 80px; }
-.cv__tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; max-width: 900px; margin: 0 auto 26px; }
+.cv__tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; max-width: 980px; margin: 0 auto 26px; }
 .cv__actions { display: flex; flex-wrap: wrap; gap: 10px; }
 
 .sheet {
-  max-width: 900px; margin: 0 auto; padding: clamp(28px, 6vw, 64px); border-radius: 6px;
+  max-width: 980px; margin: 0 auto; padding: clamp(28px, 6vw, 60px); border-radius: 6px;
   background: #F6F6F4; color: #1B1C1F; box-shadow: 0 40px 90px -40px rgba(0, 0, 0, .8);
   font: 400 15px/1.5 var(--sans);
 }
 .sheet a { color: inherit; text-decoration-color: var(--magenta); text-underline-offset: 3px; }
-.sheet__head { padding-bottom: 22px; border-bottom: 2px solid #1B1C1F; position: relative; }
+
+.sheet__head { padding-bottom: 20px; border-bottom: 2px solid #1B1C1F; position: relative; }
 .sheet__head::after { content: ''; position: absolute; left: 0; bottom: -2px; width: 72px; height: 2px; background: var(--magenta); }
 .sheet__name { font: 640 clamp(40px, 6vw, 60px)/0.95 var(--display); letter-spacing: -0.035em; }
-.sheet__role { margin-top: 10px; font-size: 16px; max-width: 40rem; }
-.sheet__contact { display: flex; flex-wrap: wrap; gap: 4px 18px; margin-top: 14px; font-size: 14px; }
+.sheet__title { margin-top: 10px; font: 600 18px/1.3 var(--display); color: #A01A7D; }
+.sheet__role { margin-top: 8px; max-width: 48rem; color: #2E3035; }
+.sheet__contact { display: flex; flex-wrap: wrap; gap: 4px 18px; margin-top: 12px; font-size: 14px; }
 .sheet__contact .todo { color: #8A1C6C; font-style: italic; }
+
 .sheet__block { padding-top: 20px; }
 .sheet__block h2 { font: 650 13px/1 var(--display); letter-spacing: .02em; color: #A01A7D; margin-bottom: 10px; }
-.sheet__list { display: grid; gap: 10px; }
-.sheet__line { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; }
-.sheet__line strong { font: 650 16px/1.3 var(--display); }
-.sheet__when { margin-left: auto; font-size: 13.5px; color: #55585F; }
-.sheet__what { color: #2E3035; max-width: 44rem; }
-.sheet__cols { display: grid; grid-template-columns: 1fr 1fr; gap: 0 36px; }
-.sheet__tools { display: grid; gap: 4px; }
-.sheet__tools strong { display: inline-block; min-width: 9em; margin-right: 8px; font-weight: 650; }
 .sheet__looking p { font: 550 16px/1.4 var(--display); }
+.sheet__looking { margin-top: 20px; padding: 14px 16px; background: #EFE3EB; border-radius: 4px; }
 
-@media (max-width: 640px) {
+.sheet__grid { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 0 40px; }
+.sheet__side { border-left: 1px solid #D6D6D2; padding-left: 28px; }
+
+.sheet__list { display: grid; gap: 12px; }
+.sheet__line { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 12px; }
+.sheet__line strong { font: 650 16px/1.3 var(--display); }
+.sheet__when { font-size: 13.5px; color: #55585F; }
+.sheet__sub { font-size: 14px; font-weight: 550; color: #33353B; }
+.sheet__stack { font-weight: 400; color: #61646B; }
+.sheet__stack::before { content: ''; display: inline-block; width: 4px; height: 4px; margin: 0 8px 2px; border-radius: 50%; background: #A9ABB0; vertical-align: middle; }
+.sheet__what { color: #2E3035; }
+.sheet__what + .sheet__what { margin-top: 4px; }
+.sheet__points { margin-top: 3px; display: grid; gap: 1px; color: #2E3035; }
+.sheet__points li { position: relative; padding-left: 14px; }
+.sheet__points li::before { content: ''; position: absolute; left: 0; top: .74em; width: 7px; height: 2px; background: var(--magenta); }
+
+.sheet__course span { display: block; font-weight: 650; color: #1B1C1F; }
+.sheet__skills { display: grid; gap: 8px; }
+.sheet__skills dt { font-weight: 650; }
+.sheet__skills dd { margin: 0; color: #2E3035; }
+.sheet__langs { display: grid; gap: 2px; }
+.sheet__langs li { display: flex; justify-content: space-between; gap: 12px; }
+.sheet__langs span { color: #55585F; }
+
+@media (max-width: 760px) {
   .cv { padding: 80px 12px 40px; }
-  .sheet__cols { grid-template-columns: 1fr; }
-  .sheet__when { margin-left: 0; width: 100%; }
-  .sheet__tools strong { display: block; }
+  .sheet__grid { grid-template-columns: 1fr; }
+  .sheet__side { border-left: 0; padding-left: 0; }
 }
 
-@page { size: A4; margin: 11mm 13mm; }
+@page { size: A4; margin: 10mm 12mm; }
 @media print {
   :root { color-scheme: light; }
   html, body { background: #fff !important; }
   body::before, .nav, .foot, .skip, .no-print { display: none !important; }
   .cv { padding: 0; }
-  .sheet { max-width: none; padding: 0; box-shadow: none; background: #fff; font-size: 10pt; }
-  .sheet__name { font-size: 30pt; }
-  .sheet__block { padding-top: 10pt; break-inside: avoid; }
-  .sheet__list li { break-inside: avoid; }
+  .sheet { max-width: none; padding: 0; border-radius: 0; box-shadow: none; background: #fff; font-size: 9pt; line-height: 1.36; }
+  .sheet__head { padding-bottom: 8pt; }
+  .sheet__name { font-size: 25pt; }
+  .sheet__title { margin-top: 4pt; font-size: 11pt; }
+  .sheet__role { margin-top: 3pt; max-width: none; }
+  .sheet__contact { margin-top: 5pt; font-size: 9pt; gap: 1pt 13pt; }
+  .sheet__block { padding-top: 8pt; }
+  .sheet__block h2 { font-size: 9pt; margin-bottom: 4pt; }
+  .sheet__looking { margin-top: 8pt; padding: 6pt 8pt; }
+  .sheet__looking p { font-size: 9.4pt; line-height: 1.3; }
+  .sheet__grid { gap: 0 16pt; }
+  .sheet__side { padding-left: 14pt; }
+  .sheet__list { gap: 4.5pt; }
+  .sheet__line strong { font-size: 10pt; }
+  .sheet__when { font-size: 8.5pt; }
+  .sheet__sub { font-size: 9pt; }
+  .sheet__points { margin-top: 1pt; gap: 0; }
+  .sheet__points li { padding-left: 9pt; }
+  .sheet__points li::before { width: 5pt; height: 1.5pt; }
+  .sheet__skills { gap: 4pt; }
+  .sheet__list li, .sheet__skills div { break-inside: avoid; }
   .sheet a { text-decoration: none; }
   * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }
