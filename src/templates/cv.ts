@@ -64,6 +64,11 @@ export function cv(l: Lang): string {
             })}
           </ul>
         </section>
+
+        <section class="sheet__block">
+          <h2>${s('activities', l)}</h2>
+          ${ACTIVITIES.map((x) => html`<p class="sheet__what">${t(x, l)}</p>`)}
+        </section>
       </div>
 
       <aside class="sheet__side">
@@ -73,9 +78,13 @@ export function cv(l: Lang): string {
 
         <section class="sheet__block">
           <h2>${s('education', l)}</h2>
-          ${EDUCATION.map((e) => html`<p class="sheet__line"><strong>${e.school}</strong></p>
-          <p class="sheet__what">${t(e.what, l)}. ${t(e.when, l)}.</p>
-          <p class="sheet__what sheet__course"><span>${s('coursework', l)}</span>${t(e.coursework, l)}.</p>`)}
+          <ul class="sheet__list">
+            ${EDUCATION.map((e) => html`<li>
+              <p class="sheet__line"><strong>${e.school}</strong></p>
+              <p class="sheet__what">${t(e.what, l)}. ${t(e.when, l)}.</p>
+              ${e.coursework ? html`<p class="sheet__what sheet__course"><span>${s('coursework', l)}</span>${t(e.coursework, l)}.</p>` : ''}
+            </li>`)}
+          </ul>
         </section>
 
         <section class="sheet__block">
@@ -90,11 +99,6 @@ export function cv(l: Lang): string {
           <ul class="sheet__langs">
             ${LANGUAGES.map((x) => html`<li><strong>${t(x.name, l)}</strong><span>${t(x.level, l)}</span></li>`)}
           </ul>
-        </section>
-
-        <section class="sheet__block">
-          <h2>${s('activities', l)}</h2>
-          ${ACTIVITIES.map((x) => html`<p class="sheet__what">${t(x, l)}</p>`)}
         </section>
       </aside>
     </div>

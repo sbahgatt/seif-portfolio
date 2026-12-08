@@ -63,10 +63,22 @@ export const EXPERIENCE: { org: string; where: T; role: T; when: T; points: T[] 
     ],
   },
   {
+    org: 'MARAKEZ',
+    where: CAIRO,
+    role: { en: 'Real Estate Ambassador', fr: 'Ambassadeur immobilier' },
+    when: { en: 'July 2026', fr: 'Juillet 2026' },
+    points: [
+      {
+        en: 'Presented the Ramla and District 5 projects to prospective clients.',
+        fr: 'Présentation des projets Ramla et District 5 à des clients potentiels.',
+      },
+    ],
+  },
+  {
     org: 'CloudzLab',
     where: CAIRO,
     role: { en: 'Software Development Intern, Salesforce', fr: 'Stagiaire en développement logiciel, Salesforce' },
-    when: { en: 'June–August 2026', fr: 'Juin–août 2026' },
+    when: { en: 'June 2026', fr: 'Juin 2026' },
     points: [
       {
         en: 'Built custom Salesforce solutions in Apex and JavaScript: custom objects, workflows, and automations with Flow and Process Builder.',
@@ -80,22 +92,10 @@ export const EXPERIENCE: { org: string; where: T; role: T; when: T; points: T[] 
     ],
   },
   {
-    org: 'MARAKEZ',
-    where: CAIRO,
-    role: { en: 'Real Estate Ambassador', fr: 'Ambassadeur immobilier' },
-    when: { en: 'July 2026', fr: 'Juillet 2026' },
-    points: [
-      {
-        en: 'Presented the Ramla and District 5 projects to prospective clients.',
-        fr: 'Présentation des projets Ramla et District 5 à des clients potentiels.',
-      },
-    ],
-  },
-  {
     org: 'Lucky One',
     where: { en: 'Cairo, fintech', fr: 'Le Caire, fintech' },
     role: { en: 'Technical Analysis & Business Development Intern', fr: 'Stagiaire en analyse technique et développement commercial' },
-    when: { en: 'August–December 2025', fr: 'Août–décembre 2025' },
+    when: { en: 'June–July 2025', fr: 'Juin–juillet 2025' },
     points: [
       { en: 'Applied C++ to technical-analysis work.', fr: 'Programmation C++ appliquée à l’analyse technique.' },
       {
@@ -160,7 +160,7 @@ export const CV_PROJECTS: { slug: Slug; points: T[] }[] = [
   { slug: 'byzahdeh', points: [] },
 ]
 
-export const EDUCATION: { school: string; what: T; when: T; coursework: T }[] = [
+export const EDUCATION: { school: string; what: T; when: T; coursework?: T }[] = [
   {
     school: 'Université Lumière Lyon 2',
     what: { en: 'Dual degree: Computer Science major, Information & Communication minor, final year', fr: 'Double diplôme : majeure informatique, mineure information et communication, dernière année' },
@@ -169,6 +169,11 @@ export const EDUCATION: { school: string; what: T; when: T; coursework: T }[] = 
       en: 'Databases and SQL, data analysis, artificial intelligence, information systems, programming',
       fr: 'Bases de données et SQL, analyse de données, intelligence artificielle, systèmes d’information, programmation',
     },
+  },
+  {
+    school: 'Lycée Albert Camus',
+    what: { en: 'French baccalaureate', fr: 'Baccalauréat français' },
+    when: { en: 'Obtained in 2024', fr: 'Obtenu en 2024' },
   },
 ]
 
